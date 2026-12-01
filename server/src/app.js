@@ -50,18 +50,25 @@ const allowedOrigins = [
   'https://www.amogastores.com',
   'http://localhost:5173',
   'http://127.0.0.1:5173',
+  'http://localhost:5174',
+  'http://127.0.0.1:5174',
+  'http://localhost:5175',
+  'http://127.0.0.1:5175',
   'http://localhost:5001',
   'http://localhost:5016',
   'http://127.0.0.1:5016',
 ];
 
+const isLocalhostOrigin = (origin) => /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin);
+
 app.use(
   cors({
     origin: (origin, callback) => {
-      // Allow requests with no origin (mobile apps, curl, server-to-server) or matching production domains
+      // Allow requests with no origin (mobile apps, curl, server-to-server) or matching production domains or local dev
       if (
         !origin ||
         allowedOrigins.includes(origin) ||
+        isLocalhostOrigin(origin) ||
         origin.endsWith('.onrender.com') ||
         origin === 'https://amogastores.com' ||
         origin.endsWith('.amogastores.com')
